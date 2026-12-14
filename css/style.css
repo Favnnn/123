@@ -1,0 +1,695 @@
+/* ============================================================
+   Hello, World! — креативная страница
+   HTML + CSS (Flexbox + Grid) + JavaScript
+   ============================================================ */
+
+/* ---------- ПЕРЕМЕННЫЕ И RESET ---------- */
+:root {
+  --bg-0: #070b1f;
+  --bg-1: #10173a;
+  --ink: #f2f4ff;
+  --muted: #9aa3c7;
+  --accent: #ffd166;
+  --accent-2: #ef476f;
+  --accent-3: #06d6a0;
+  --blue: #4cc9f0;
+  --card: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --radius: 18px;
+  --nav-h: 56px;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: radial-gradient(1200px 700px at 70% -10%, #1b2660 0%, var(--bg-1) 45%, var(--bg-0) 100%);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+/* ---------- ФИКСИРОВАННОЕ МЕНЮ (задание flex_grid) ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(10, 14, 34, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.navbar-inner {
+  display: flex;                 /* FLEXBOX в меню */
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--nav-h);
+  padding: 0 20px;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.navbar a {
+  color: #e8ecff;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.navbar a:hover {
+  transform: translateY(-1px);
+}
+
+#musicToggle {
+  color: #e8ecff;
+  font-size: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+
+#musicToggle:hover { background: rgba(255, 255, 255, 0.12); }
+#musicToggle.playing { background: var(--accent-3); color: #04241a; border-color: transparent; }
+#musicToggle:active { transform: scale(0.95); }
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;                 /* FLEXBOX: центр всего содержимого */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(var(--nav-h) + 24px) 20px 60px;
+  overflow: hidden;
+}
+
+/* звёздное небо (точки рисует JS через box-shadow) */
+.stars {
+  position: absolute;
+  inset: 0;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: transparent;
+  animation: twinkle 4s infinite ease-in-out alternate;
+  pointer-events: none;
+}
+
+.stars-b { animation-delay: 2s; opacity: 0.7; }
+
+@keyframes twinkle {
+  from { opacity: 0.35; }
+  to   { opacity: 1; }
+}
+
+/* метеор */
+.meteor {
+  position: absolute;
+  top: 12%;
+  left: -10%;
+  width: 140px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffffff);
+  border-radius: 2px;
+  opacity: 0;
+  transform: rotate(-18deg);
+  animation: meteor 9s infinite linear;
+  animation-delay: 3s;
+  pointer-events: none;
+}
+
+@keyframes meteor {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(-18deg); }
+  2%   { opacity: 1; }
+  10%  { opacity: 0; transform: translate(70vw, 30vh) rotate(-18deg); }
+  100% { opacity: 0; transform: translate(70vw, 30vh) rotate(-18deg); }
+}
+
+/* ---- орбитальная система ---- */
+.orbit {
+  --R: calc(min(300px, 70vw) / 2);   /* радиус орбиты */
+  position: relative;
+  width: min(300px, 70vw);
+  height: min(300px, 70vw);
+  margin-bottom: 28px;
+  flex-shrink: 0;
+}
+
+.orbit-ring,
+.ring {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+}
+
+.ring-2 {
+  inset: -16px;
+  border-color: rgba(255, 255, 255, 0.1);
+  animation: ringPulse 5s infinite ease-in-out;
+}
+
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1);    opacity: 0.6; }
+  50%      { transform: scale(1.06); opacity: 1; }
+}
+
+.orbit-spin {
+  position: absolute;
+  inset: 0;
+  animation: spin 16s infinite linear;
+}
+
+.orbit-spin-rev { animation-duration: 9s; animation-direction: reverse; }
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* встречное вращение с сохранением центрирования (translateX не должна пропасть) */
+@keyframes counterSpin {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to   { transform: translateX(-50%) rotate(-360deg); }
+}
+
+/* планета — чистый CSS: шар с градиентом и пятнами */
+.planet-holder {
+  position: absolute;
+  top: calc(-1 * var(--R) - 42px); /* центр планеты (84px) ровно на орбите */
+  left: 50%;
+  transform: translateX(-50%);
+  /* компенсируем вращение орбиты, чтобы планета не крутилась сама */
+  animation: counterSpin 16s infinite linear;
+}
+
+.planet {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 30% 28%, #8be9fd 0%, #4cc9f0 22%, #2a6fd6 55%, #101a54 100%);
+  box-shadow:
+    0 0 34px rgba(76, 201, 240, 0.55),
+    inset -10px -12px 24px rgba(0, 0, 20, 0.55);
+  transition: transform 0.2s;
+}
+
+.planet:hover { transform: scale(1.08); }
+.planet:active { transform: scale(0.94); }
+
+.planet-shading {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 62% 30%, rgba(6, 214, 160, 0.5) 0 8%, transparent 9%),
+    radial-gradient(circle at 40% 60%, rgba(6, 214, 160, 0.4) 0 11%, transparent 12%),
+    radial-gradient(circle at 72% 62%, rgba(255, 209, 102, 0.45) 0 7%, transparent 8%);
+  mix-blend-mode: screen;
+}
+
+/* встречное вращение с сохранением выноса на орбиту (для спутников) */
+@keyframes petalOrbit {
+  from { transform: rotate(var(--a, 0deg)) translateY(calc(-1 * var(--R) - 22px)); }
+  to   { transform: rotate(calc(var(--a, 0deg) + 360deg)) translateY(calc(-1 * var(--R) - 22px)); }
+}
+
+/* спутники-«лепестки» на внешнем пунктирном кольце */
+.petal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  font-size: 18px;
+  /* статичное положение как запас для prefers-reduced-motion */
+  transform: rotate(var(--a, 0deg)) translateY(calc(-1 * var(--R) - 22px));
+  animation: petalOrbit var(--dur, 40s) infinite linear;
+}
+
+/* луна */
+.moon {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #b8c2e8 70%);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+}
+
+/* ---- центр hero ---- */
+.hero-core {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 760px;
+}
+
+.hero-kicker {
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#greeting {
+  font-size: clamp(44px, 9vw, 88px);
+  line-height: 1.05;
+  cursor: pointer;
+  user-select: none;
+  background: linear-gradient(92deg, #4cc9f0 0%, #06d6a0 35%, #ffd166 70%, #ef476f 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: gradientShift 7s infinite ease-in-out;
+  transition: transform 0.15s;
+}
+
+#greeting:hover { transform: scale(1.02); }
+#greeting.pulse { animation: pulse 0.5s ease, gradientShift 7s infinite ease-in-out; }
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+.typed {
+  min-height: 1.6em;
+  font-size: clamp(17px, 2.6vw, 22px);
+  color: var(--muted);
+}
+
+.typed .cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: blink 0.85s infinite steps(1);
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-actions {
+  display: flex;                 /* FLEXBOX: кнопки в ряд */
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 16px;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-2), #ff8fa3);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(239, 71, 111, 0.35);
+}
+
+.btn-primary:hover { transform: translateY(-2px) scale(1.03); }
+.btn-primary.bump { animation: bump 0.35s ease; }
+
+@keyframes bump {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.18) rotate(-4deg); }
+  100% { transform: scale(1); }
+}
+
+.btn-ghost {
+  border: 1px solid var(--card-border);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-2px); }
+
+/* кнопка-пасхалка */
+.secret-btn {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: underline dotted;
+  opacity: 0.75;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.secret-btn:hover { opacity: 1; transform: rotate(-2deg) scale(1.05); }
+
+/* подсказка прокрутки */
+.scroll-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 26px;
+  color: var(--muted);
+  text-decoration: none;
+  animation: float 1.8s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(-50%, 0); }
+  50%      { transform: translate(-50%, 8px); }
+}
+
+.noscript-note {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px;
+  background: #7a1c2b;
+  color: #fff;
+  text-align: center;
+  z-index: 200;
+}
+
+/* ---------- СЕКЦИИ ---------- */
+.section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 72px 20px;
+}
+
+.section-title {
+  font-size: clamp(26px, 4vw, 38px);
+  margin-bottom: 10px;
+}
+
+.section-sub {
+  color: var(--muted);
+  margin-bottom: 32px;
+  max-width: 720px;
+}
+
+.section-sub code {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.9em;
+  color: var(--blue);
+}
+
+/* ---- карточки языков: FLEXBOX ---- */
+.cards {
+  display: flex;                 /* FLEXBOX-контейнер по заданию */
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.card {
+  flex: 1 1 210px;               /* гибкая ширина, перенос на мобильных */
+  max-width: 300px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+.card.chosen {
+  border-color: var(--accent);
+  background: rgba(255, 209, 102, 0.12);
+}
+
+.card-face {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.card-lang {
+  font-weight: 700;
+  font-size: 18px;
+  margin-top: 12px;
+}
+
+.card-hello {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 15px;
+  min-height: 1.4em;
+}
+
+/* ---- панель статистики: CSS GRID ---- */
+.grid-panel {
+  display: grid;                 /* GRID-контейнер по заданию */
+  grid-template-areas:
+    "a b c"
+    "d d d";
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+
+.grid-a { grid-area: a; }
+.grid-b { grid-area: b; }
+.grid-c { grid-area: c; }
+.grid-d { grid-area: d; }
+
+.grid-panel > div {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.grid-d { text-align: left; }
+
+.grid-d h3 { margin-bottom: 12px; }
+
+.try-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  color: #cdd4f5;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  border-top: 1px solid var(--card-border);
+  padding: 34px 20px 42px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-muted { font-size: 13px; opacity: 0.75; }
+
+/* ---------- TOAST (всплывающие сообщения) ---------- */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translate(-50%, 30px);
+  max-width: min(92vw, 480px);
+  padding: 12px 22px;
+  background: rgba(16, 23, 58, 0.95);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 15px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 300;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- FX-слой: искры и монеты ---------- */
+#fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 250;
+}
+
+.spark {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  font-size: 14px;
+  line-height: 1;
+  will-change: transform, opacity;
+  animation: sparkFly 0.9s forwards ease-out;
+}
+
+@keyframes sparkFly {
+  from { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+  to   { transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(220deg); opacity: 0; }
+}
+
+/* конфетти-дождь */
+.coin-rain {
+  position: absolute;
+  top: -30px;
+  font-size: 20px;
+  animation: coinFall linear forwards;
+}
+
+@keyframes coinFall {
+  to { transform: translateY(110vh) rotate(540deg); opacity: 0.9; }
+}
+
+/* тряска экрана (Konami) */
+.shake {
+  animation: shake 0.6s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0); }
+  20%      { transform: translate(-8px, 4px); }
+  40%      { transform: translate(8px, -4px); }
+  60%      { transform: translate(-6px, -3px); }
+  80%      { transform: translate(6px, 3px); }
+}
+
+/* вечный дождь (кнопка «не нажимать») */
+body.raining .meteor { display: none; }
+body.raining::after {
+  content: "🌧️";
+  position: fixed;
+  top: -40px;
+  left: 8vw;
+  font-size: 26px;
+  animation: cloudDrift 14s infinite linear;
+  z-index: 5;
+  opacity: 0.8;
+}
+
+@keyframes cloudDrift {
+  from { transform: translateX(-10vw); }
+  to   { transform: translateX(110vw); }
+}
+
+/* ---------- АДАПТИВНОСТЬ (mobile-first партнёр) ---------- */
+@media screen and (max-width: 720px) {
+  .grid-panel {
+    grid-template-areas:
+      "a"
+      "b"
+      "c"
+      "d";
+    grid-template-columns: 100%;  /* один столбец на мобильных — как в лекции */
+  }
+
+  .navbar-inner {
+    padding: 0 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-bottom: 6px;
+  }
+
+  .navbar a { padding: 7px 10px; font-size: 14px; }
+
+  .orbit { --R: 110px; width: 220px; height: 220px; margin-bottom: 18px; }
+  .planet { width: 64px; height: 64px; }
+
+  .section { padding: 52px 16px; }
+}
+
+/* уважение к настройке «меньше анимаций» */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}

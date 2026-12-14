@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello, World! — креативный старт фронтенда</title>
+  <meta name="description" content="Креативная реализация Hello, World! на HTML, CSS и JavaScript: планета на орбите, печатающийся текст, счётчики в localStorage и пасхалки.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ ФИКСИРОВАННОЕ МЕНЮ (по заданию flex_grid) ============ -->
+  <nav class="navbar" id="home">
+    <div class="navbar-inner">
+      <div class="nav-links">
+        <a href="#home" class="active">🌍 Главная</a>
+        <a href="#flex">✨ Flexbox</a>
+        <a href="#grid">🧊 Grid</a>
+      </div>
+      <div class="topnav-right">
+        <button id="musicToggle" type="button" title="Включить/выключить музыку">🔇 Музыка</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO: планета на орбите + печатающийся текст ============ -->
+  <header class="hero">
+    <div class="stars" id="stars-a" aria-hidden="true"></div>
+    <div class="stars stars-b" id="stars-b" aria-hidden="true"></div>
+    <div class="meteor" aria-hidden="true"></div>
+
+    <div class="orbit" aria-hidden="true">
+      <span class="orbit-ring"></span>
+      <div class="orbit-spin">
+        <div class="planet-holder">
+          <div class="planet" id="planet" title="Кликни по планете!">
+            <span class="planet-shading"></span>
+          </div>
+        </div>
+      </div>
+      <div class="orbit-spin orbit-spin-rev">
+        <span class="moon"></span>
+      </div>
+      <span class="petal" style="--a: 25deg; --dur: 40s" aria-hidden="true">🛰️</span>
+      <span class="petal" style="--a: 150deg; --dur: 55s" aria-hidden="true">🌸</span>
+      <span class="petal" style="--a: 270deg; --dur: 47s" aria-hidden="true">☄️</span>
+      <span class="ring ring-2"></span>
+    </div>
+
+    <div class="hero-core">
+      <p class="hero-kicker">Моя первая страница • HTML + CSS + JS</p>
+      <h1 id="greeting" title="Кликни — включится музыка (классика лекции!)">Hello, World!</h1>
+      <p id="typed" class="typed" aria-live="polite"></p>
+
+      <div class="hero-actions">
+        <button id="likeBtn" type="button" class="btn btn-primary">♥ <span id="likeCount">0</span></button>
+        <a href="#flex" class="btn btn-ghost">Что тут интересного? ↓</a>
+      </div>
+
+      <button id="secretBtn" type="button" class="secret-btn">не нажимать 🙀</button>
+    </div>
+
+    <a class="scroll-hint" href="#flex" aria-label="Листай вниз">⌄</a>
+  </header>
+
+  <noscript><p class="noscript-note">JavaScript отключён — печатающийся текст, счётчики и пасхалки не работают.</p></noscript>
+
+  <!-- ============ FLEXBOX-СЕКЦИЯ: языки программирования ============ -->
+  <section class="section" id="flex">
+    <h2 class="section-title">Познакомься: языки тоже умеют здороваться</h2>
+    <p class="section-sub">
+      Блок ниже собран на <b>Flexbox</b> (<code>display: flex; flex-wrap: wrap</code>).
+      Кликни на карточку — заголовок страницы поздоровается на этом языке.
+    </p>
+    <div class="cards" id="cards"><!-- карточки создаёт script.js --></div>
+  </section>
+
+  <!-- ============ GRID-СЕКЦИЯ: статистика + что попробовать ============ -->
+  <section class="section" id="grid">
+    <h2 class="section-title">Секция на CSS Grid: память твоего браузера</h2>
+    <p class="section-sub">
+      Панель ниже построена на <b>Grid</b> (<code>grid-template-areas</code>),
+      а числа приходят из <code>localStorage</code> — страница помнит тебя между визитами.
+    </p>
+
+    <div class="grid-panel">
+      <div class="grid-a"><span class="stat-num" id="statVisits">0</span><span class="stat-label">визитов</span></div>
+      <div class="grid-b"><span class="stat-num" id="statClicks">0</span><span class="stat-label">кликов по планете</span></div>
+      <div class="grid-c"><span class="stat-num" id="statLikes">0</span><span class="stat-label">лайков</span></div>
+      <div class="grid-d">
+        <h3>Что попробовать</h3>
+        <ul class="try-list">
+          <li>🖱️ Клик по планете — искры и счётчик кликов</li>
+          <li>🎵 Клик по «Hello, World!» — музыка из Demo.rar</li>
+          <li>⌨️ Код Konami: ↑ ↑ ↓ ↓ ← → ← → B A</li>
+          <li>🐱 Кнопка «не нажимать» (оно и правда работает)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <p>Сделано с ♥ в учебных целях: HTML, CSS (Flexbox + Grid), JavaScript · <span id="year"></span></p>
+    <p class="footer-muted">Музыка и идея — из лабораторной Demo.rar (вращающаяся Земля, песня по клику).</p>
+  </footer>
+
+  <!-- служебные элементы -->
+  <div id="toast" role="status"></div>
+  <div id="fx"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
